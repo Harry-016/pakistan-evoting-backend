@@ -1,0 +1,2344 @@
+{
+  "manifestVersion": "3.2",
+  "proxies": [
+    {
+      "address": "0xD9ECc4660549587A8c7655A4D219FcBed85CADbD",
+      "txHash": "0x3219ec0b9361d7399194ce675f0f64ace0d3288ad197ceb8b0268977ed1dead8",
+      "kind": "uups"
+    }
+  ],
+  "impls": {
+    "e5292247486962d82941144cf7cfdac342ccd415f7e39e916898704adc0bdb43": {
+      "address": "0x943246C879e471df30574a8e545eADF840C70FD8",
+      "txHash": "0x3dea33a897ef18aac166728a781ddc194d54cef7d158292b18158f3ebd9d0d47",
+      "layout": {
+        "solcVersion": "0.8.29",
+        "storage": [
+          {
+            "label": "voteToken",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_contract(IEVT)2717",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:16"
+          },
+          {
+            "label": "voters",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_mapping(t_address,t_struct(Voter)2836_storage)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:51"
+          },
+          {
+            "label": "voterList",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_array(t_address)dyn_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:52"
+          },
+          {
+            "label": "usedCnicHashes",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_mapping(t_bytes32,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:55"
+          },
+          {
+            "label": "authorizedCnicHashes",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_mapping(t_bytes32,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:56"
+          },
+          {
+            "label": "authorizedVoterWallets",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_mapping(t_address,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:57"
+          },
+          {
+            "label": "candidateApplications",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_mapping(t_address,t_struct(CandidateApplication)2979_storage)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:96"
+          },
+          {
+            "label": "applicantList",
+            "offset": 0,
+            "slot": "7",
+            "type": "t_array(t_address)dyn_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:97"
+          },
+          {
+            "label": "currentRound",
+            "offset": 0,
+            "slot": "8",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:183"
+          },
+          {
+            "label": "hasVotedInRound",
+            "offset": 0,
+            "slot": "9",
+            "type": "t_mapping(t_uint256,t_mapping(t_address,t_bool))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:184"
+          },
+          {
+            "label": "hasClaimedInRound",
+            "offset": 0,
+            "slot": "10",
+            "type": "t_mapping(t_uint256,t_mapping(t_address,t_bool))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:185"
+          },
+          {
+            "label": "votesInRound",
+            "offset": 0,
+            "slot": "11",
+            "type": "t_mapping(t_uint256,t_mapping(t_uint256,t_uint256))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:186"
+          },
+          {
+            "label": "candidateInRound",
+            "offset": 0,
+            "slot": "12",
+            "type": "t_mapping(t_uint256,t_mapping(t_uint256,t_bool))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:189"
+          },
+          {
+            "label": "candidates",
+            "offset": 0,
+            "slot": "13",
+            "type": "t_array(t_struct(Candidate)3627_storage)dyn_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:261"
+          },
+          {
+            "label": "isCandidate",
+            "offset": 0,
+            "slot": "14",
+            "type": "t_mapping(t_address,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:262"
+          },
+          {
+            "label": "startTime",
+            "offset": 0,
+            "slot": "15",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:289"
+          },
+          {
+            "label": "endTime",
+            "offset": 0,
+            "slot": "16",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:290"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_struct(InitializableStorage)385_storage": {
+            "label": "struct Initializable.InitializableStorage",
+            "members": [
+              {
+                "label": "_initialized",
+                "type": "t_uint64",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "_initializing",
+                "type": "t_bool",
+                "offset": 8,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_struct(OwnableStorage)14_storage": {
+            "label": "struct OwnableUpgradeable.OwnableStorage",
+            "members": [
+              {
+                "label": "_owner",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_uint64": {
+            "label": "uint64",
+            "numberOfBytes": "8"
+          },
+          "t_array(t_address)dyn_storage": {
+            "label": "address[]",
+            "numberOfBytes": "32"
+          },
+          "t_array(t_struct(Candidate)3627_storage)dyn_storage": {
+            "label": "struct eVotingSystem.Candidate[]",
+            "numberOfBytes": "32"
+          },
+          "t_bytes32": {
+            "label": "bytes32",
+            "numberOfBytes": "32"
+          },
+          "t_contract(IEVT)2717": {
+            "label": "contract IEVT",
+            "numberOfBytes": "20"
+          },
+          "t_enum(ApplicationStatus)2959": {
+            "label": "enum eVotingSystem.ApplicationStatus",
+            "members": [
+              "Pending",
+              "Approved",
+              "Rejected"
+            ],
+            "numberOfBytes": "1"
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_struct(CandidateApplication)2979_storage)": {
+            "label": "mapping(address => struct eVotingSystem.CandidateApplication)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_struct(Voter)2836_storage)": {
+            "label": "mapping(address => struct eVotingSystem.Voter)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_bytes32,t_bool)": {
+            "label": "mapping(bytes32 => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_bool)": {
+            "label": "mapping(uint256 => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_address,t_bool))": {
+            "label": "mapping(uint256 => mapping(address => bool))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_uint256,t_bool))": {
+            "label": "mapping(uint256 => mapping(uint256 => bool))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_uint256,t_uint256))": {
+            "label": "mapping(uint256 => mapping(uint256 => uint256))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_uint256)": {
+            "label": "mapping(uint256 => uint256)",
+            "numberOfBytes": "32"
+          },
+          "t_string_storage": {
+            "label": "string",
+            "numberOfBytes": "32"
+          },
+          "t_struct(Candidate)3627_storage": {
+            "label": "struct eVotingSystem.Candidate",
+            "members": [
+              {
+                "label": "id",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "candidateAddress",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "name",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "2"
+              },
+              {
+                "label": "imageURL",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "3"
+              },
+              {
+                "label": "isActive",
+                "type": "t_bool",
+                "offset": 0,
+                "slot": "4"
+              },
+              {
+                "label": "partyName",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "5"
+              }
+            ],
+            "numberOfBytes": "192"
+          },
+          "t_struct(CandidateApplication)2979_storage": {
+            "label": "struct eVotingSystem.CandidateApplication",
+            "members": [
+              {
+                "label": "applicant",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "name",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "cnicHash",
+                "type": "t_bytes32",
+                "offset": 0,
+                "slot": "2"
+              },
+              {
+                "label": "phone",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "3"
+              },
+              {
+                "label": "age",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "4"
+              },
+              {
+                "label": "partyName",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "5"
+              },
+              {
+                "label": "imageURL",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "6"
+              },
+              {
+                "label": "status",
+                "type": "t_enum(ApplicationStatus)2959",
+                "offset": 0,
+                "slot": "7"
+              },
+              {
+                "label": "exists",
+                "type": "t_bool",
+                "offset": 1,
+                "slot": "7"
+              }
+            ],
+            "numberOfBytes": "256"
+          },
+          "t_struct(Voter)2836_storage": {
+            "label": "struct eVotingSystem.Voter",
+            "members": [
+              {
+                "label": "name",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "isRegistered",
+                "type": "t_bool",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "isVerified",
+                "type": "t_bool",
+                "offset": 1,
+                "slot": "1"
+              },
+              {
+                "label": "cnicHash",
+                "type": "t_bytes32",
+                "offset": 0,
+                "slot": "2"
+              }
+            ],
+            "numberOfBytes": "96"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        },
+        "namespaces": {
+          "erc7201:openzeppelin.storage.Ownable": [
+            {
+              "contract": "OwnableUpgradeable",
+              "label": "_owner",
+              "type": "t_address",
+              "src": "@openzeppelin\\contracts-upgradeable\\access\\OwnableUpgradeable.sol:24",
+              "offset": 0,
+              "slot": "0"
+            }
+          ],
+          "erc7201:openzeppelin.storage.Initializable": [
+            {
+              "contract": "Initializable",
+              "label": "_initialized",
+              "type": "t_uint64",
+              "src": "@openzeppelin\\contracts\\proxy\\utils\\Initializable.sol:69",
+              "offset": 0,
+              "slot": "0"
+            },
+            {
+              "contract": "Initializable",
+              "label": "_initializing",
+              "type": "t_bool",
+              "src": "@openzeppelin\\contracts\\proxy\\utils\\Initializable.sol:73",
+              "offset": 8,
+              "slot": "0"
+            }
+          ]
+        }
+      }
+    },
+    "da3d7d2a885212daabdbe3c2deef621f071ad5669f01eb3a1f497c861f7281f2": {
+      "address": "0x0A9F9100Fdd0922757650B19EeF2A821a2a1f0c7",
+      "txHash": "0x551b39be3bb4cb2f8326cc7d048a9182a9289a697e06ad7674172b29d307904d",
+      "layout": {
+        "solcVersion": "0.8.29",
+        "storage": [
+          {
+            "label": "voteToken",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_contract(IEVT)1737",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:16"
+          },
+          {
+            "label": "voters",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_mapping(t_address,t_struct(Voter)1856_storage)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:51"
+          },
+          {
+            "label": "voterList",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_array(t_address)dyn_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:52"
+          },
+          {
+            "label": "usedCnicHashes",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_mapping(t_bytes32,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:55"
+          },
+          {
+            "label": "authorizedCnicHashes",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_mapping(t_bytes32,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:56"
+          },
+          {
+            "label": "authorizedVoterWallets",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_mapping(t_address,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:57"
+          },
+          {
+            "label": "candidateApplications",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_mapping(t_address,t_struct(CandidateApplication)2048_storage)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:105"
+          },
+          {
+            "label": "applicantList",
+            "offset": 0,
+            "slot": "7",
+            "type": "t_array(t_address)dyn_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:106"
+          },
+          {
+            "label": "currentRound",
+            "offset": 0,
+            "slot": "8",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:192"
+          },
+          {
+            "label": "hasVotedInRound",
+            "offset": 0,
+            "slot": "9",
+            "type": "t_mapping(t_uint256,t_mapping(t_address,t_bool))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:193"
+          },
+          {
+            "label": "hasClaimedInRound",
+            "offset": 0,
+            "slot": "10",
+            "type": "t_mapping(t_uint256,t_mapping(t_address,t_bool))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:194"
+          },
+          {
+            "label": "votesInRound",
+            "offset": 0,
+            "slot": "11",
+            "type": "t_mapping(t_uint256,t_mapping(t_uint256,t_uint256))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:195"
+          },
+          {
+            "label": "candidateInRound",
+            "offset": 0,
+            "slot": "12",
+            "type": "t_mapping(t_uint256,t_mapping(t_uint256,t_bool))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:198"
+          },
+          {
+            "label": "candidates",
+            "offset": 0,
+            "slot": "13",
+            "type": "t_array(t_struct(Candidate)2738_storage)dyn_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:280"
+          },
+          {
+            "label": "isCandidate",
+            "offset": 0,
+            "slot": "14",
+            "type": "t_mapping(t_address,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:281"
+          },
+          {
+            "label": "startTime",
+            "offset": 0,
+            "slot": "15",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:308"
+          },
+          {
+            "label": "endTime",
+            "offset": 0,
+            "slot": "16",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:309"
+          },
+          {
+            "label": "electionFinalized",
+            "offset": 0,
+            "slot": "17",
+            "type": "t_bool",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:434"
+          },
+          {
+            "label": "finalWinnerId",
+            "offset": 0,
+            "slot": "18",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:435"
+          },
+          {
+            "label": "finalWinnerName",
+            "offset": 0,
+            "slot": "19",
+            "type": "t_string_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:436"
+          },
+          {
+            "label": "finalWinnerVotes",
+            "offset": 0,
+            "slot": "20",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:437"
+          },
+          {
+            "label": "finalRound",
+            "offset": 0,
+            "slot": "21",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:438"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_struct(InitializableStorage)264_storage": {
+            "label": "struct Initializable.InitializableStorage",
+            "members": [
+              {
+                "label": "_initialized",
+                "type": "t_uint64",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "_initializing",
+                "type": "t_bool",
+                "offset": 8,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_struct(OwnableStorage)14_storage": {
+            "label": "struct OwnableUpgradeable.OwnableStorage",
+            "members": [
+              {
+                "label": "_owner",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_uint64": {
+            "label": "uint64",
+            "numberOfBytes": "8"
+          },
+          "t_array(t_address)dyn_storage": {
+            "label": "address[]",
+            "numberOfBytes": "32"
+          },
+          "t_array(t_struct(Candidate)2738_storage)dyn_storage": {
+            "label": "struct eVotingSystem.Candidate[]",
+            "numberOfBytes": "32"
+          },
+          "t_bytes32": {
+            "label": "bytes32",
+            "numberOfBytes": "32"
+          },
+          "t_contract(IEVT)1737": {
+            "label": "contract IEVT",
+            "numberOfBytes": "20"
+          },
+          "t_enum(ApplicationStatus)2028": {
+            "label": "enum eVotingSystem.ApplicationStatus",
+            "members": [
+              "Pending",
+              "Approved",
+              "Rejected"
+            ],
+            "numberOfBytes": "1"
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_struct(CandidateApplication)2048_storage)": {
+            "label": "mapping(address => struct eVotingSystem.CandidateApplication)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_struct(Voter)1856_storage)": {
+            "label": "mapping(address => struct eVotingSystem.Voter)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_bytes32,t_bool)": {
+            "label": "mapping(bytes32 => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_bool)": {
+            "label": "mapping(uint256 => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_address,t_bool))": {
+            "label": "mapping(uint256 => mapping(address => bool))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_uint256,t_bool))": {
+            "label": "mapping(uint256 => mapping(uint256 => bool))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_uint256,t_uint256))": {
+            "label": "mapping(uint256 => mapping(uint256 => uint256))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_uint256)": {
+            "label": "mapping(uint256 => uint256)",
+            "numberOfBytes": "32"
+          },
+          "t_string_storage": {
+            "label": "string",
+            "numberOfBytes": "32"
+          },
+          "t_struct(Candidate)2738_storage": {
+            "label": "struct eVotingSystem.Candidate",
+            "members": [
+              {
+                "label": "id",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "candidateAddress",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "name",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "2"
+              },
+              {
+                "label": "imageURL",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "3"
+              },
+              {
+                "label": "isActive",
+                "type": "t_bool",
+                "offset": 0,
+                "slot": "4"
+              },
+              {
+                "label": "partyName",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "5"
+              }
+            ],
+            "numberOfBytes": "192"
+          },
+          "t_struct(CandidateApplication)2048_storage": {
+            "label": "struct eVotingSystem.CandidateApplication",
+            "members": [
+              {
+                "label": "applicant",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "name",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "cnicHash",
+                "type": "t_bytes32",
+                "offset": 0,
+                "slot": "2"
+              },
+              {
+                "label": "phone",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "3"
+              },
+              {
+                "label": "age",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "4"
+              },
+              {
+                "label": "partyName",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "5"
+              },
+              {
+                "label": "imageURL",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "6"
+              },
+              {
+                "label": "status",
+                "type": "t_enum(ApplicationStatus)2028",
+                "offset": 0,
+                "slot": "7"
+              },
+              {
+                "label": "exists",
+                "type": "t_bool",
+                "offset": 1,
+                "slot": "7"
+              }
+            ],
+            "numberOfBytes": "256"
+          },
+          "t_struct(Voter)1856_storage": {
+            "label": "struct eVotingSystem.Voter",
+            "members": [
+              {
+                "label": "name",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "isRegistered",
+                "type": "t_bool",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "isVerified",
+                "type": "t_bool",
+                "offset": 1,
+                "slot": "1"
+              },
+              {
+                "label": "cnicHash",
+                "type": "t_bytes32",
+                "offset": 0,
+                "slot": "2"
+              }
+            ],
+            "numberOfBytes": "96"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        },
+        "namespaces": {
+          "erc7201:openzeppelin.storage.Ownable": [
+            {
+              "contract": "OwnableUpgradeable",
+              "label": "_owner",
+              "type": "t_address",
+              "src": "@openzeppelin\\contracts-upgradeable\\access\\OwnableUpgradeable.sol:24",
+              "offset": 0,
+              "slot": "0"
+            }
+          ],
+          "erc7201:openzeppelin.storage.Initializable": [
+            {
+              "contract": "Initializable",
+              "label": "_initialized",
+              "type": "t_uint64",
+              "src": "@openzeppelin\\contracts\\proxy\\utils\\Initializable.sol:69",
+              "offset": 0,
+              "slot": "0"
+            },
+            {
+              "contract": "Initializable",
+              "label": "_initializing",
+              "type": "t_bool",
+              "src": "@openzeppelin\\contracts\\proxy\\utils\\Initializable.sol:73",
+              "offset": 8,
+              "slot": "0"
+            }
+          ]
+        }
+      }
+    },
+    "98de1563d6f513e7d802284dddd99bf4fb9a058c4ca3846fe4320506dae89456": {
+      "address": "0x4075991318f685dE1e80A0cCe9EEF9A53A247C8b",
+      "txHash": "0x55a31567699545511f6006fd2f13161112a2f21b8581571a684cc3f7dc60a3f7",
+      "layout": {
+        "solcVersion": "0.8.29",
+        "storage": [
+          {
+            "label": "voteToken",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_contract(IEVT)1737",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:16"
+          },
+          {
+            "label": "voters",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_mapping(t_address,t_struct(Voter)1862_storage)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:52"
+          },
+          {
+            "label": "voterList",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_array(t_address)dyn_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:53"
+          },
+          {
+            "label": "usedCnicHashes",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_mapping(t_bytes32,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:56"
+          },
+          {
+            "label": "authorizedCnicHashes",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_mapping(t_bytes32,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:57"
+          },
+          {
+            "label": "authorizedVoterWallets",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_mapping(t_address,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:58"
+          },
+          {
+            "label": "candidateApplications",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_mapping(t_address,t_struct(CandidateApplication)2054_storage)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:106"
+          },
+          {
+            "label": "applicantList",
+            "offset": 0,
+            "slot": "7",
+            "type": "t_array(t_address)dyn_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:107"
+          },
+          {
+            "label": "currentRound",
+            "offset": 0,
+            "slot": "8",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:193"
+          },
+          {
+            "label": "hasVotedInRound",
+            "offset": 0,
+            "slot": "9",
+            "type": "t_mapping(t_uint256,t_mapping(t_address,t_bool))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:194"
+          },
+          {
+            "label": "hasClaimedInRound",
+            "offset": 0,
+            "slot": "10",
+            "type": "t_mapping(t_uint256,t_mapping(t_address,t_bool))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:195"
+          },
+          {
+            "label": "votesInRound",
+            "offset": 0,
+            "slot": "11",
+            "type": "t_mapping(t_uint256,t_mapping(t_uint256,t_uint256))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:196"
+          },
+          {
+            "label": "candidateInRound",
+            "offset": 0,
+            "slot": "12",
+            "type": "t_mapping(t_uint256,t_mapping(t_uint256,t_bool))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:199"
+          },
+          {
+            "label": "candidates",
+            "offset": 0,
+            "slot": "13",
+            "type": "t_array(t_struct(Candidate)2744_storage)dyn_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:281"
+          },
+          {
+            "label": "isCandidate",
+            "offset": 0,
+            "slot": "14",
+            "type": "t_mapping(t_address,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:282"
+          },
+          {
+            "label": "startTime",
+            "offset": 0,
+            "slot": "15",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:309"
+          },
+          {
+            "label": "endTime",
+            "offset": 0,
+            "slot": "16",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:310"
+          },
+          {
+            "label": "electionFinalized",
+            "offset": 0,
+            "slot": "17",
+            "type": "t_bool",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:456"
+          },
+          {
+            "label": "finalWinnerId",
+            "offset": 0,
+            "slot": "18",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:457"
+          },
+          {
+            "label": "finalWinnerName",
+            "offset": 0,
+            "slot": "19",
+            "type": "t_string_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:458"
+          },
+          {
+            "label": "finalWinnerVotes",
+            "offset": 0,
+            "slot": "20",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:459"
+          },
+          {
+            "label": "finalRound",
+            "offset": 0,
+            "slot": "21",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:460"
+          },
+          {
+            "label": "votingStartTime",
+            "offset": 0,
+            "slot": "22",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:463"
+          },
+          {
+            "label": "votingEndTime",
+            "offset": 0,
+            "slot": "23",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:464"
+          },
+          {
+            "label": "customWindowSet",
+            "offset": 0,
+            "slot": "24",
+            "type": "t_bool",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:465"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_struct(InitializableStorage)264_storage": {
+            "label": "struct Initializable.InitializableStorage",
+            "members": [
+              {
+                "label": "_initialized",
+                "type": "t_uint64",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "_initializing",
+                "type": "t_bool",
+                "offset": 8,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_struct(OwnableStorage)14_storage": {
+            "label": "struct OwnableUpgradeable.OwnableStorage",
+            "members": [
+              {
+                "label": "_owner",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_uint64": {
+            "label": "uint64",
+            "numberOfBytes": "8"
+          },
+          "t_array(t_address)dyn_storage": {
+            "label": "address[]",
+            "numberOfBytes": "32"
+          },
+          "t_array(t_struct(Candidate)2744_storage)dyn_storage": {
+            "label": "struct eVotingSystem.Candidate[]",
+            "numberOfBytes": "32"
+          },
+          "t_bytes32": {
+            "label": "bytes32",
+            "numberOfBytes": "32"
+          },
+          "t_contract(IEVT)1737": {
+            "label": "contract IEVT",
+            "numberOfBytes": "20"
+          },
+          "t_enum(ApplicationStatus)2034": {
+            "label": "enum eVotingSystem.ApplicationStatus",
+            "members": [
+              "Pending",
+              "Approved",
+              "Rejected"
+            ],
+            "numberOfBytes": "1"
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_struct(CandidateApplication)2054_storage)": {
+            "label": "mapping(address => struct eVotingSystem.CandidateApplication)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_struct(Voter)1862_storage)": {
+            "label": "mapping(address => struct eVotingSystem.Voter)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_bytes32,t_bool)": {
+            "label": "mapping(bytes32 => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_bool)": {
+            "label": "mapping(uint256 => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_address,t_bool))": {
+            "label": "mapping(uint256 => mapping(address => bool))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_uint256,t_bool))": {
+            "label": "mapping(uint256 => mapping(uint256 => bool))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_uint256,t_uint256))": {
+            "label": "mapping(uint256 => mapping(uint256 => uint256))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_uint256)": {
+            "label": "mapping(uint256 => uint256)",
+            "numberOfBytes": "32"
+          },
+          "t_string_storage": {
+            "label": "string",
+            "numberOfBytes": "32"
+          },
+          "t_struct(Candidate)2744_storage": {
+            "label": "struct eVotingSystem.Candidate",
+            "members": [
+              {
+                "label": "id",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "candidateAddress",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "name",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "2"
+              },
+              {
+                "label": "imageURL",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "3"
+              },
+              {
+                "label": "isActive",
+                "type": "t_bool",
+                "offset": 0,
+                "slot": "4"
+              },
+              {
+                "label": "partyName",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "5"
+              }
+            ],
+            "numberOfBytes": "192"
+          },
+          "t_struct(CandidateApplication)2054_storage": {
+            "label": "struct eVotingSystem.CandidateApplication",
+            "members": [
+              {
+                "label": "applicant",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "name",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "cnicHash",
+                "type": "t_bytes32",
+                "offset": 0,
+                "slot": "2"
+              },
+              {
+                "label": "phone",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "3"
+              },
+              {
+                "label": "age",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "4"
+              },
+              {
+                "label": "partyName",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "5"
+              },
+              {
+                "label": "imageURL",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "6"
+              },
+              {
+                "label": "status",
+                "type": "t_enum(ApplicationStatus)2034",
+                "offset": 0,
+                "slot": "7"
+              },
+              {
+                "label": "exists",
+                "type": "t_bool",
+                "offset": 1,
+                "slot": "7"
+              }
+            ],
+            "numberOfBytes": "256"
+          },
+          "t_struct(Voter)1862_storage": {
+            "label": "struct eVotingSystem.Voter",
+            "members": [
+              {
+                "label": "name",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "isRegistered",
+                "type": "t_bool",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "isVerified",
+                "type": "t_bool",
+                "offset": 1,
+                "slot": "1"
+              },
+              {
+                "label": "cnicHash",
+                "type": "t_bytes32",
+                "offset": 0,
+                "slot": "2"
+              }
+            ],
+            "numberOfBytes": "96"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        },
+        "namespaces": {
+          "erc7201:openzeppelin.storage.Ownable": [
+            {
+              "contract": "OwnableUpgradeable",
+              "label": "_owner",
+              "type": "t_address",
+              "src": "@openzeppelin\\contracts-upgradeable\\access\\OwnableUpgradeable.sol:24",
+              "offset": 0,
+              "slot": "0"
+            }
+          ],
+          "erc7201:openzeppelin.storage.Initializable": [
+            {
+              "contract": "Initializable",
+              "label": "_initialized",
+              "type": "t_uint64",
+              "src": "@openzeppelin\\contracts\\proxy\\utils\\Initializable.sol:69",
+              "offset": 0,
+              "slot": "0"
+            },
+            {
+              "contract": "Initializable",
+              "label": "_initializing",
+              "type": "t_bool",
+              "src": "@openzeppelin\\contracts\\proxy\\utils\\Initializable.sol:73",
+              "offset": 8,
+              "slot": "0"
+            }
+          ]
+        }
+      }
+    },
+    "582de76ce8d3d6702a9d8d8ea52fbe44ff19b0ed274b65aeb5e31a84b8212dda": {
+      "address": "0x89f43ECf87D6fd2cB1555A213D8012Ad86d2cFc2",
+      "txHash": "0x4806126621a20e1fb8865c8483de36da028f8486f1a545669f5f9fae94140e96",
+      "layout": {
+        "solcVersion": "0.8.29",
+        "storage": [
+          {
+            "label": "voteToken",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_contract(IEVT)1737",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:16"
+          },
+          {
+            "label": "voters",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_mapping(t_address,t_struct(Voter)1862_storage)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:52"
+          },
+          {
+            "label": "voterList",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_array(t_address)dyn_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:53"
+          },
+          {
+            "label": "usedCnicHashes",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_mapping(t_bytes32,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:56"
+          },
+          {
+            "label": "authorizedCnicHashes",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_mapping(t_bytes32,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:57"
+          },
+          {
+            "label": "authorizedVoterWallets",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_mapping(t_address,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:58"
+          },
+          {
+            "label": "candidateApplications",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_mapping(t_address,t_struct(CandidateApplication)2054_storage)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:106"
+          },
+          {
+            "label": "applicantList",
+            "offset": 0,
+            "slot": "7",
+            "type": "t_array(t_address)dyn_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:107"
+          },
+          {
+            "label": "currentRound",
+            "offset": 0,
+            "slot": "8",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:193"
+          },
+          {
+            "label": "hasVotedInRound",
+            "offset": 0,
+            "slot": "9",
+            "type": "t_mapping(t_uint256,t_mapping(t_address,t_bool))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:194"
+          },
+          {
+            "label": "hasClaimedInRound",
+            "offset": 0,
+            "slot": "10",
+            "type": "t_mapping(t_uint256,t_mapping(t_address,t_bool))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:195"
+          },
+          {
+            "label": "votesInRound",
+            "offset": 0,
+            "slot": "11",
+            "type": "t_mapping(t_uint256,t_mapping(t_uint256,t_uint256))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:196"
+          },
+          {
+            "label": "candidateInRound",
+            "offset": 0,
+            "slot": "12",
+            "type": "t_mapping(t_uint256,t_mapping(t_uint256,t_bool))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:199"
+          },
+          {
+            "label": "candidates",
+            "offset": 0,
+            "slot": "13",
+            "type": "t_array(t_struct(Candidate)2744_storage)dyn_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:281"
+          },
+          {
+            "label": "isCandidate",
+            "offset": 0,
+            "slot": "14",
+            "type": "t_mapping(t_address,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:282"
+          },
+          {
+            "label": "startTime",
+            "offset": 0,
+            "slot": "15",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:309"
+          },
+          {
+            "label": "endTime",
+            "offset": 0,
+            "slot": "16",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:310"
+          },
+          {
+            "label": "electionFinalized",
+            "offset": 0,
+            "slot": "17",
+            "type": "t_bool",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:461"
+          },
+          {
+            "label": "finalWinnerId",
+            "offset": 0,
+            "slot": "18",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:462"
+          },
+          {
+            "label": "finalWinnerName",
+            "offset": 0,
+            "slot": "19",
+            "type": "t_string_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:463"
+          },
+          {
+            "label": "finalWinnerVotes",
+            "offset": 0,
+            "slot": "20",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:464"
+          },
+          {
+            "label": "finalRound",
+            "offset": 0,
+            "slot": "21",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:465"
+          },
+          {
+            "label": "votingStartTime",
+            "offset": 0,
+            "slot": "22",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:468"
+          },
+          {
+            "label": "votingEndTime",
+            "offset": 0,
+            "slot": "23",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:469"
+          },
+          {
+            "label": "customWindowSet",
+            "offset": 0,
+            "slot": "24",
+            "type": "t_bool",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:470"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_struct(InitializableStorage)264_storage": {
+            "label": "struct Initializable.InitializableStorage",
+            "members": [
+              {
+                "label": "_initialized",
+                "type": "t_uint64",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "_initializing",
+                "type": "t_bool",
+                "offset": 8,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_struct(OwnableStorage)14_storage": {
+            "label": "struct OwnableUpgradeable.OwnableStorage",
+            "members": [
+              {
+                "label": "_owner",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_uint64": {
+            "label": "uint64",
+            "numberOfBytes": "8"
+          },
+          "t_array(t_address)dyn_storage": {
+            "label": "address[]",
+            "numberOfBytes": "32"
+          },
+          "t_array(t_struct(Candidate)2744_storage)dyn_storage": {
+            "label": "struct eVotingSystem.Candidate[]",
+            "numberOfBytes": "32"
+          },
+          "t_bytes32": {
+            "label": "bytes32",
+            "numberOfBytes": "32"
+          },
+          "t_contract(IEVT)1737": {
+            "label": "contract IEVT",
+            "numberOfBytes": "20"
+          },
+          "t_enum(ApplicationStatus)2034": {
+            "label": "enum eVotingSystem.ApplicationStatus",
+            "members": [
+              "Pending",
+              "Approved",
+              "Rejected"
+            ],
+            "numberOfBytes": "1"
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_struct(CandidateApplication)2054_storage)": {
+            "label": "mapping(address => struct eVotingSystem.CandidateApplication)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_struct(Voter)1862_storage)": {
+            "label": "mapping(address => struct eVotingSystem.Voter)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_bytes32,t_bool)": {
+            "label": "mapping(bytes32 => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_bool)": {
+            "label": "mapping(uint256 => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_address,t_bool))": {
+            "label": "mapping(uint256 => mapping(address => bool))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_uint256,t_bool))": {
+            "label": "mapping(uint256 => mapping(uint256 => bool))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_uint256,t_uint256))": {
+            "label": "mapping(uint256 => mapping(uint256 => uint256))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_uint256)": {
+            "label": "mapping(uint256 => uint256)",
+            "numberOfBytes": "32"
+          },
+          "t_string_storage": {
+            "label": "string",
+            "numberOfBytes": "32"
+          },
+          "t_struct(Candidate)2744_storage": {
+            "label": "struct eVotingSystem.Candidate",
+            "members": [
+              {
+                "label": "id",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "candidateAddress",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "name",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "2"
+              },
+              {
+                "label": "imageURL",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "3"
+              },
+              {
+                "label": "isActive",
+                "type": "t_bool",
+                "offset": 0,
+                "slot": "4"
+              },
+              {
+                "label": "partyName",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "5"
+              }
+            ],
+            "numberOfBytes": "192"
+          },
+          "t_struct(CandidateApplication)2054_storage": {
+            "label": "struct eVotingSystem.CandidateApplication",
+            "members": [
+              {
+                "label": "applicant",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "name",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "cnicHash",
+                "type": "t_bytes32",
+                "offset": 0,
+                "slot": "2"
+              },
+              {
+                "label": "phone",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "3"
+              },
+              {
+                "label": "age",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "4"
+              },
+              {
+                "label": "partyName",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "5"
+              },
+              {
+                "label": "imageURL",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "6"
+              },
+              {
+                "label": "status",
+                "type": "t_enum(ApplicationStatus)2034",
+                "offset": 0,
+                "slot": "7"
+              },
+              {
+                "label": "exists",
+                "type": "t_bool",
+                "offset": 1,
+                "slot": "7"
+              }
+            ],
+            "numberOfBytes": "256"
+          },
+          "t_struct(Voter)1862_storage": {
+            "label": "struct eVotingSystem.Voter",
+            "members": [
+              {
+                "label": "name",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "isRegistered",
+                "type": "t_bool",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "isVerified",
+                "type": "t_bool",
+                "offset": 1,
+                "slot": "1"
+              },
+              {
+                "label": "cnicHash",
+                "type": "t_bytes32",
+                "offset": 0,
+                "slot": "2"
+              }
+            ],
+            "numberOfBytes": "96"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        },
+        "namespaces": {
+          "erc7201:openzeppelin.storage.Ownable": [
+            {
+              "contract": "OwnableUpgradeable",
+              "label": "_owner",
+              "type": "t_address",
+              "src": "@openzeppelin\\contracts-upgradeable\\access\\OwnableUpgradeable.sol:24",
+              "offset": 0,
+              "slot": "0"
+            }
+          ],
+          "erc7201:openzeppelin.storage.Initializable": [
+            {
+              "contract": "Initializable",
+              "label": "_initialized",
+              "type": "t_uint64",
+              "src": "@openzeppelin\\contracts\\proxy\\utils\\Initializable.sol:69",
+              "offset": 0,
+              "slot": "0"
+            },
+            {
+              "contract": "Initializable",
+              "label": "_initializing",
+              "type": "t_bool",
+              "src": "@openzeppelin\\contracts\\proxy\\utils\\Initializable.sol:73",
+              "offset": 8,
+              "slot": "0"
+            }
+          ]
+        }
+      }
+    },
+    "ae78bcc4de0e3bbe11c57305ebb17dec5a5220ec6c252116197831e08d00e56f": {
+      "address": "0xcb7900dd738BF8092EB6D5Bae9692B2ff2b5a478",
+      "txHash": "0x857ff3c4f268cdbb5a22472c22ec92557ba355bfc000c646ddb1284bd1060529",
+      "layout": {
+        "solcVersion": "0.8.29",
+        "storage": [
+          {
+            "label": "voteToken",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_contract(IEVT)1737",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:16"
+          },
+          {
+            "label": "voters",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_mapping(t_address,t_struct(Voter)1862_storage)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:52"
+          },
+          {
+            "label": "voterList",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_array(t_address)dyn_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:53"
+          },
+          {
+            "label": "usedCnicHashes",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_mapping(t_bytes32,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:56"
+          },
+          {
+            "label": "authorizedCnicHashes",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_mapping(t_bytes32,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:57"
+          },
+          {
+            "label": "authorizedVoterWallets",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_mapping(t_address,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:58"
+          },
+          {
+            "label": "candidateApplications",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_mapping(t_address,t_struct(CandidateApplication)2054_storage)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:106"
+          },
+          {
+            "label": "applicantList",
+            "offset": 0,
+            "slot": "7",
+            "type": "t_array(t_address)dyn_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:107"
+          },
+          {
+            "label": "currentRound",
+            "offset": 0,
+            "slot": "8",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:193"
+          },
+          {
+            "label": "hasVotedInRound",
+            "offset": 0,
+            "slot": "9",
+            "type": "t_mapping(t_uint256,t_mapping(t_address,t_bool))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:194"
+          },
+          {
+            "label": "hasClaimedInRound",
+            "offset": 0,
+            "slot": "10",
+            "type": "t_mapping(t_uint256,t_mapping(t_address,t_bool))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:195"
+          },
+          {
+            "label": "votesInRound",
+            "offset": 0,
+            "slot": "11",
+            "type": "t_mapping(t_uint256,t_mapping(t_uint256,t_uint256))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:196"
+          },
+          {
+            "label": "candidateInRound",
+            "offset": 0,
+            "slot": "12",
+            "type": "t_mapping(t_uint256,t_mapping(t_uint256,t_bool))",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:199"
+          },
+          {
+            "label": "candidates",
+            "offset": 0,
+            "slot": "13",
+            "type": "t_array(t_struct(Candidate)2744_storage)dyn_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:281"
+          },
+          {
+            "label": "isCandidate",
+            "offset": 0,
+            "slot": "14",
+            "type": "t_mapping(t_address,t_bool)",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:282"
+          },
+          {
+            "label": "startTime",
+            "offset": 0,
+            "slot": "15",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:309"
+          },
+          {
+            "label": "endTime",
+            "offset": 0,
+            "slot": "16",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:310"
+          },
+          {
+            "label": "electionFinalized",
+            "offset": 0,
+            "slot": "17",
+            "type": "t_bool",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:501"
+          },
+          {
+            "label": "finalWinnerId",
+            "offset": 0,
+            "slot": "18",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:502"
+          },
+          {
+            "label": "finalWinnerName",
+            "offset": 0,
+            "slot": "19",
+            "type": "t_string_storage",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:503"
+          },
+          {
+            "label": "finalWinnerVotes",
+            "offset": 0,
+            "slot": "20",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:504"
+          },
+          {
+            "label": "finalRound",
+            "offset": 0,
+            "slot": "21",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:505"
+          },
+          {
+            "label": "votingStartTime",
+            "offset": 0,
+            "slot": "22",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:508"
+          },
+          {
+            "label": "votingEndTime",
+            "offset": 0,
+            "slot": "23",
+            "type": "t_uint256",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:509"
+          },
+          {
+            "label": "customWindowSet",
+            "offset": 0,
+            "slot": "24",
+            "type": "t_bool",
+            "contract": "eVotingSystem",
+            "src": "contracts\\E.VotingSystem.sol:510"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_struct(InitializableStorage)264_storage": {
+            "label": "struct Initializable.InitializableStorage",
+            "members": [
+              {
+                "label": "_initialized",
+                "type": "t_uint64",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "_initializing",
+                "type": "t_bool",
+                "offset": 8,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_struct(OwnableStorage)14_storage": {
+            "label": "struct OwnableUpgradeable.OwnableStorage",
+            "members": [
+              {
+                "label": "_owner",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_uint64": {
+            "label": "uint64",
+            "numberOfBytes": "8"
+          },
+          "t_array(t_address)dyn_storage": {
+            "label": "address[]",
+            "numberOfBytes": "32"
+          },
+          "t_array(t_struct(Candidate)2744_storage)dyn_storage": {
+            "label": "struct eVotingSystem.Candidate[]",
+            "numberOfBytes": "32"
+          },
+          "t_bytes32": {
+            "label": "bytes32",
+            "numberOfBytes": "32"
+          },
+          "t_contract(IEVT)1737": {
+            "label": "contract IEVT",
+            "numberOfBytes": "20"
+          },
+          "t_enum(ApplicationStatus)2034": {
+            "label": "enum eVotingSystem.ApplicationStatus",
+            "members": [
+              "Pending",
+              "Approved",
+              "Rejected"
+            ],
+            "numberOfBytes": "1"
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_struct(CandidateApplication)2054_storage)": {
+            "label": "mapping(address => struct eVotingSystem.CandidateApplication)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_struct(Voter)1862_storage)": {
+            "label": "mapping(address => struct eVotingSystem.Voter)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_bytes32,t_bool)": {
+            "label": "mapping(bytes32 => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_bool)": {
+            "label": "mapping(uint256 => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_address,t_bool))": {
+            "label": "mapping(uint256 => mapping(address => bool))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_uint256,t_bool))": {
+            "label": "mapping(uint256 => mapping(uint256 => bool))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_uint256,t_uint256))": {
+            "label": "mapping(uint256 => mapping(uint256 => uint256))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_uint256)": {
+            "label": "mapping(uint256 => uint256)",
+            "numberOfBytes": "32"
+          },
+          "t_string_storage": {
+            "label": "string",
+            "numberOfBytes": "32"
+          },
+          "t_struct(Candidate)2744_storage": {
+            "label": "struct eVotingSystem.Candidate",
+            "members": [
+              {
+                "label": "id",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "candidateAddress",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "name",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "2"
+              },
+              {
+                "label": "imageURL",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "3"
+              },
+              {
+                "label": "isActive",
+                "type": "t_bool",
+                "offset": 0,
+                "slot": "4"
+              },
+              {
+                "label": "partyName",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "5"
+              }
+            ],
+            "numberOfBytes": "192"
+          },
+          "t_struct(CandidateApplication)2054_storage": {
+            "label": "struct eVotingSystem.CandidateApplication",
+            "members": [
+              {
+                "label": "applicant",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "name",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "cnicHash",
+                "type": "t_bytes32",
+                "offset": 0,
+                "slot": "2"
+              },
+              {
+                "label": "phone",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "3"
+              },
+              {
+                "label": "age",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "4"
+              },
+              {
+                "label": "partyName",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "5"
+              },
+              {
+                "label": "imageURL",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "6"
+              },
+              {
+                "label": "status",
+                "type": "t_enum(ApplicationStatus)2034",
+                "offset": 0,
+                "slot": "7"
+              },
+              {
+                "label": "exists",
+                "type": "t_bool",
+                "offset": 1,
+                "slot": "7"
+              }
+            ],
+            "numberOfBytes": "256"
+          },
+          "t_struct(Voter)1862_storage": {
+            "label": "struct eVotingSystem.Voter",
+            "members": [
+              {
+                "label": "name",
+                "type": "t_string_storage",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "isRegistered",
+                "type": "t_bool",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "isVerified",
+                "type": "t_bool",
+                "offset": 1,
+                "slot": "1"
+              },
+              {
+                "label": "cnicHash",
+                "type": "t_bytes32",
+                "offset": 0,
+                "slot": "2"
+              }
+            ],
+            "numberOfBytes": "96"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        },
+        "namespaces": {
+          "erc7201:openzeppelin.storage.Ownable": [
+            {
+              "contract": "OwnableUpgradeable",
+              "label": "_owner",
+              "type": "t_address",
+              "src": "@openzeppelin\\contracts-upgradeable\\access\\OwnableUpgradeable.sol:24",
+              "offset": 0,
+              "slot": "0"
+            }
+          ],
+          "erc7201:openzeppelin.storage.Initializable": [
+            {
+              "contract": "Initializable",
+              "label": "_initialized",
+              "type": "t_uint64",
+              "src": "@openzeppelin\\contracts\\proxy\\utils\\Initializable.sol:69",
+              "offset": 0,
+              "slot": "0"
+            },
+            {
+              "contract": "Initializable",
+              "label": "_initializing",
+              "type": "t_bool",
+              "src": "@openzeppelin\\contracts\\proxy\\utils\\Initializable.sol:73",
+              "offset": 8,
+              "slot": "0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
