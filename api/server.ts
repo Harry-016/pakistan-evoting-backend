@@ -10,26 +10,37 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-// ─── CORS: allow frontend on localhost:3000 ─────────────────────────────────
+// ─── CORS: allow frontend requests (local and deployed on Render/Vercel) ─────
 app.use(cors({
-  origin: ["http://localhost:3000", "http://localhost:3001", "http://127.0.0.1:3000"],
-  methods: ["GET", "POST"],
-  credentials: true,
+  origin: "*",
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
 }));
 app.use(express.json());
 
 // ─── Load contract ABIs ──────────────────────────────────────────────────────
 const artifactsPath = path.join(__dirname, "../artifacts/contracts");
+const fallbackAbisPath = path.join(__dirname, "abis");
 
 function loadABI(contractFile: string, contractName: string) {
   try {
     const abiFile = path.join(artifactsPath, contractFile, `${contractName}.json`);
-    const raw = fs.readFileSync(abiFile, "utf8");
-    return JSON.parse(raw).abi;
+    if (fs.existsSync(abiFile)) {
+      const raw = fs.readFileSync(abiFile, "utf8");
+      return JSON.parse(raw).abi;
+    }
+  } catch {}
+
+  try {
+    const fallbackFile = path.join(fallbackAbisPath, `${contractName}.json`);
+    if (fs.existsSync(fallbackFile)) {
+      const raw = fs.readFileSync(fallbackFile, "utf8");
+      const parsed = JSON.parse(raw);
+      return parsed.abi || parsed;
+    }
   } catch (e) {
     console.warn(`[API] Could not load ABI for ${contractName}:`, e);
-    return [];
   }
+  return [];
 }
 
 // ─── Connect to Ethereum Sepolia Testnet ───────────────────────────────────────

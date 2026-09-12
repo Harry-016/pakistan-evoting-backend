@@ -9,8 +9,10 @@
     "deploy:sepolia": "npx hardhat run scripts/deploy.ts --network sepolia",
     "test": "npx hardhat test",
     "compile": "npx hardhat compile",
+    "build": "npx hardhat compile",
     "api": "npx ts-node api/server.ts",
-    "start": "npm run compile && npm run deploy:local"
+    "start": "npx ts-node api/server.ts",
+    "start:local": "npm run compile && npm run deploy:local"
   },
   "keywords": [],
   "author": "",
