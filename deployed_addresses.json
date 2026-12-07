@@ -1,10 +1,10 @@
 {
-  "eVotingSystem": "0xD9ECc4660549587A8c7655A4D219FcBed85CADbD",
-  "EVT": "0x7f1FcfDcAE345708739fD324FE7E3AD6f5709BC1",
-  "adminAddress": "0x041F913a616362e67CdcE5d476F6BDeC7776f309",
+  "eVotingSystem": "0x4B767a2856F695Cb1e797879236cfa306B5eC4F0",
+  "EVT": "0x80F11925940F0aEF883B03B17fD9A4220aBF4302",
+  "adminAddress": "0x8A92eE482620685d24Ea0DB581677e9379Cd2390",
   "network": "sepolia",
   "chainId": 11155111,
   "isProxy": true,
   "proxyType": "UUPS",
-  "deployedAt": "2026-09-09T13:55:16.289Z"
+  "deployedAt": "2026-12-02T17:19:17.673Z"
 }

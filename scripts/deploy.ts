@@ -2,12 +2,11 @@ import { ethers, upgrades } from "hardhat";
 import * as fs from "fs";
 import * as path from "path";
 
-// ─── ADMIN ADDRESS ────────────────────────────────────────────────────────────
-// This wallet will be set as the owner of all contracts
-const ADMIN_ADDRESS = "0x041F913a616362e67CdcE5d476F6BDeC7776f309";
-
 async function main() {
   const [deployer] = await ethers.getSigners();
+  // This wallet will be set as the owner of all contracts
+  const ADMIN_ADDRESS = process.env.ADMIN_ADDRESS || deployer.address;
+
   console.log("\n🚀 Starting Deployment...");
   console.log("Deployer account:", deployer.address);
   console.log("Target admin address:", ADMIN_ADDRESS);
@@ -19,13 +18,21 @@ async function main() {
     throw new Error("Insufficient funds for deployment. Please get Sepolia testnet ETH.");
   }
 
-  // ─── 1. Deploy EVT ────────────────────────────────────────────────────────────
-  console.log("\nDeploying EVT Token...");
-  const EVTFactory = await ethers.getContractFactory("EVT");
-  const evt = await EVTFactory.deploy();
-  await evt.waitForDeployment();
-  const evtAddress = await evt.getAddress();
-  console.log("✓ EVT deployed to:", evtAddress);
+  // ─── 1. Deploy (or reuse) EVT ────────────────────────────────────────────────
+  let evt: any;
+  let evtAddress: string;
+  if (process.env.EXISTING_EVT_ADDRESS) {
+    evtAddress = process.env.EXISTING_EVT_ADDRESS;
+    evt = await ethers.getContractAt("EVT", evtAddress);
+    console.log("\n✓ Reusing already-deployed EVT at:", evtAddress);
+  } else {
+    console.log("\nDeploying EVT Token...");
+    const EVTFactory = await ethers.getContractFactory("EVT");
+    evt = await EVTFactory.deploy();
+    await evt.waitForDeployment();
+    evtAddress = await evt.getAddress();
+    console.log("✓ EVT deployed to:", evtAddress);
+  }
 
   // ─── 2. Deploy eVotingSystem (UUPS Proxy) ──────────────────────────────────────
   console.log("\nDeploying eVotingSystem as UUPS Proxy...");
@@ -33,7 +40,7 @@ async function main() {
   const eVotingSystem = await upgrades.deployProxy(
     EVotingSystemFactory,
     [evtAddress, ADMIN_ADDRESS],
-    { kind: "uups", initializer: "initialize" }
+    { kind: "uups", initializer: "initialize", timeout: 180000 }
   );
   await eVotingSystem.waitForDeployment();
   const eVotingSystemAddress = await eVotingSystem.getAddress();
@@ -80,27 +87,32 @@ async function main() {
   }
 
   // ─── Update frontend contracts.ts ─────────────────────────────────────────
-  const frontendContractsPath = path.join(__dirname, "../../frontend/src/config/contracts.ts");
+  const frontendContractsPath = path.join(__dirname, "../../Frontend/src/config/contracts.ts");
   if (fs.existsSync(frontendContractsPath)) {
     let fc = fs.readFileSync(frontendContractsPath, "utf8");
+    fc = fc.replace(/export const ADMIN_ADDRESS\s*=\s*"[^"]*";/, `export const ADMIN_ADDRESS = "${owner}";`);
     fc = fc.replace(/eVotingSystem:\s*"[^"]*"/, `eVotingSystem: "${eVotingSystemAddress}"`);
     fc = fc.replace(/EVT:\s*"[^"]*"/, `EVT:           "${evtAddress}"`);
     fs.writeFileSync(frontendContractsPath, fc);
-    console.log("✓ Updated frontend/src/config/contracts.ts");
+    console.log("✓ Updated Frontend/src/config/contracts.ts");
   }
 
-  // ─── Copy ABI to frontend ─────────────────────────────────────────────────
+  // ─── Copy ABIs to frontend & backend/api/abis ─────────────────────────────
   const abiSrc = path.join(__dirname, "../artifacts/contracts/E.VotingSystem.sol/eVotingSystem.json");
-  const abiDest = path.join(__dirname, "../../frontend/src/config/abis/eVotingSystem.json");
+  const abiDest = path.join(__dirname, "../../Frontend/src/config/abis/eVotingSystem.json");
+  const apiAbiDest = path.join(__dirname, "../api/abis/eVotingSystem.json");
   if (fs.existsSync(abiSrc)) {
     fs.copyFileSync(abiSrc, abiDest);
-    console.log("✓ Copied fresh eVotingSystem ABI to frontend/src/config/abis/");
+    fs.copyFileSync(abiSrc, apiAbiDest);
+    console.log("✓ Copied fresh eVotingSystem ABI");
   }
-  const evtAbiSrc = path.join(__dirname, "../artifacts/contracts/EVT.sol/EVT.json");
-  const evtAbiDest = path.join(__dirname, "../../frontend/src/config/abis/EVT.json");
+  const evtAbiSrc = path.join(__dirname, "../artifacts/contracts/E.VotingToken.sol/EVT.json");
+  const evtAbiDest = path.join(__dirname, "../../Frontend/src/config/abis/EVT.json");
+  const apiEvtAbiDest = path.join(__dirname, "../api/abis/EVT.json");
   if (fs.existsSync(evtAbiSrc)) {
     fs.copyFileSync(evtAbiSrc, evtAbiDest);
-    console.log("✓ Copied fresh EVT ABI to frontend/src/config/abis/");
+    fs.copyFileSync(evtAbiSrc, apiEvtAbiDest);
+    console.log("✓ Copied fresh EVT ABI");
   }
 }
 

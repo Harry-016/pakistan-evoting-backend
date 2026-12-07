@@ -49,8 +49,8 @@ const provider = new ethers.JsonRpcProvider(RPC_URL);
 
 // Contract addresses — updated after Sepolia deploy
 const CONTRACT_ADDRESSES = {
-  eVotingSystem: process.env.EVOTING_ADDRESS || "0xD9ECc4660549587A8c7655A4D219FcBed85CADbD",
-  EVT:           process.env.EVT_ADDRESS || "0x7f1FcfDcAE345708739fD324FE7E3AD6f5709BC1",
+  eVotingSystem: process.env.EVOTING_ADDRESS || "0x4B767a2856F695Cb1e797879236cfa306B5eC4F0",
+  EVT:           process.env.EVT_ADDRESS || "0x80F11925940F0aEF883B03B17fD9A4220aBF4302",
 };
 
 // ─── Routes ─────────────────────────────────────────────────────────────────
